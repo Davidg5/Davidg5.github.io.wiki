@@ -1,21 +1,38 @@
 % David J. Gaudet
+
 % 5 November 2018
+
 clear;
+
 clc;
 
+
 % Get start and end station data
+
 rawStartStations = xlsread('metro-bike-share-trip-data.xlsx', 'E2:E132428'); 
+
 rawEndStations = xlsread('metro-bike-share-trip-data.xlsx', 'H2:H132428');
 
+
+
 startStations = [];
+
 endStations = [];
+
 startToEnd = [];
+
 for i=1:132427%132427
+
     thisStartID = rawStartStations(i);
+
     thisEndID = rawEndStations(i);
+
     % Find data exceptions , just 4108?
+
     if (thisStartID < 3000 || thisStartID > 3100)
+
         fprintf('bad station ID at: %d \n', i);
+
     end
     if (thisStartID > 3000 && thisStartID < 3100)
         startStations = [startStations, rawStartStations(i)];
